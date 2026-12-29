@@ -80,14 +80,14 @@ _start:
     sub  a0, s4, s3
     vsetvli t1, a0, e8, m8, ta, ma
     mv   a1, s3
-    vle8.v   v0, (a1)         # load chunk of bytes
+    vle8.v   v8, (a1)         # load chunk of bytes
 
     # Build newline mask: compare each byte to '\n' (x10 = NL).
     li   t2, NL
-    vmseq.vx v1, v0, t2       # v1[i] = (chunk[i] == '\n')
+    vmseq.vx v0, v8, t2       # v0[i] = (chunk[i] == '\n')
 
     # Find first newline in this chunk (scalar walk of the mask via vmfirst).
-    vfirst.m t3, v1           # t3 = index of first set bit, -1 if none
+    vfirst.m t3, v0           # t3 = index of first set bit, -1 if none
     blt  t3, zero, .chunk_no_nl
 
     # We have a line from s3 .. s3+t3 (inclusive newline at t3).
